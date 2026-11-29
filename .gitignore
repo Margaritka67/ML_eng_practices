@@ -25,3 +25,9 @@ data/raw/*
 # Trained model (generated locally)
 artifacts/model.pkl
 
+
+# Local DVC remote storage
+dvc_storage/
+
+# Track DVC metadata for raw data
+!data/raw/*.dvc

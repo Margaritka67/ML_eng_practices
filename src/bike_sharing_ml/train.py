@@ -1,37 +1,31 @@
 """Train and evaluate a bike-sharing demand prediction model."""
 
 import json
+import pickle
 from pathlib import Path
 
 import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-DATA_PATH = Path("data/raw/hour.csv")
+TRAIN_PATH = Path("data/processed/train.csv")
+TEST_PATH = Path("data/processed/test.csv")
 ARTIFACTS_DIR = Path("artifacts")
 TARGET = "cnt"
-
-# Exclude identifiers and columns that directly reveal the target.
-DROP_COLUMNS = ["instant", "dteday", "casual", "registered"]
 
 
 def train() -> dict:
     """Train a model and save it together with evaluation metrics."""
-    if not DATA_PATH.exists():
-        raise FileNotFoundError(
-            f"Dataset not found at {DATA_PATH}. Run get_data first."
-        )
+    if not TRAIN_PATH.exists() or not TEST_PATH.exists():
+        raise FileNotFoundError("Prepared data not found. Run prepare_data first.")
 
-    data = pd.read_csv(DATA_PATH)
-    data = data.sort_values(["dteday", "hr"]).reset_index(drop=True)
+    train_data = pd.read_csv(TRAIN_PATH)
+    test_data = pd.read_csv(TEST_PATH)
 
-    X = data.drop(columns=[TARGET, *DROP_COLUMNS])
-    y = data[TARGET]
-
-    # Chronological split: first 80% for training, last 20% for testing.
-    split_index = int(len(data) * 0.8)
-    X_train, X_test = X.iloc[:split_index], X.iloc[split_index:]
-    y_train, y_test = y.iloc[:split_index], y.iloc[split_index:]
+    X_train = train_data.drop(columns=[TARGET])
+    y_train = train_data[TARGET]
+    X_test = test_data.drop(columns=[TARGET])
+    y_test = test_data[TARGET]
 
     model = RandomForestRegressor(
         n_estimators=200,
@@ -47,10 +41,9 @@ def train() -> dict:
     metrics = {
         "model": "RandomForestRegressor",
         "target": TARGET,
-        "features": X.columns.tolist(),
+        "features": X_train.columns.tolist(),
         "train_rows": len(X_train),
         "test_rows": len(X_test),
-        "test_start_date": data.iloc[split_index]["dteday"],
         "mae": round(mean_absolute_error(y_test, predictions), 4),
         "rmse": round(mean_squared_error(y_test, predictions) ** 0.5, 4),
         "r2": round(r2_score(y_test, predictions), 4),
@@ -58,13 +51,9 @@ def train() -> dict:
 
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Save the trained model.
-    import pickle
-
     with (ARTIFACTS_DIR / "model.pkl").open("wb") as file:
         pickle.dump(model, file)
 
-    # Save metrics and experiment details.
     with (ARTIFACTS_DIR / "metrics.json").open("w", encoding="utf-8") as file:
         json.dump(metrics, file, indent=4, ensure_ascii=False)
 

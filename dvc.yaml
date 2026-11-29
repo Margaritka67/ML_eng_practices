@@ -1,0 +1,18 @@
+stages:
+  get_data:
+    cmd: uv run python -m bike_sharing_ml.get_data
+    deps:
+      - src/bike_sharing_ml/get_data.py
+      - pyproject.toml
+      - uv.lock
+    outs:
+      - data/raw/hour.csv
+
+  prepare_data:
+    cmd: uv run python -m bike_sharing_ml.prepare_data
+    deps:
+      - src/bike_sharing_ml/prepare_data.py
+      - data/raw/hour.csv
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv

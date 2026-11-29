@@ -1,0 +1,42 @@
+schema: '2.0'
+stages:
+  get_data:
+    cmd: uv run python -m bike_sharing_ml.get_data
+    deps:
+    - path: pyproject.toml
+      hash: md5
+      md5: ab49f1304b3c0c68d2dadcb5564107d6
+      size: 596
+    - path: src/bike_sharing_ml/get_data.py
+      hash: md5
+      md5: 3035964c8a9ea9f67c269a455840fa1b
+      size: 1225
+    - path: uv.lock
+      hash: md5
+      md5: 87ad7af5fb4333eefd6f7779d83d4f7a
+      size: 650236
+    outs:
+    - path: data/raw/hour.csv
+      hash: md5
+      md5: d50bd5a6f55131e72a7bedc334e2fce1
+      size: 1156736
+  prepare_data:
+    cmd: uv run python -m bike_sharing_ml.prepare_data
+    deps:
+    - path: data/raw/hour.csv
+      hash: md5
+      md5: d50bd5a6f55131e72a7bedc334e2fce1
+      size: 1156736
+    - path: src/bike_sharing_ml/prepare_data.py
+      hash: md5
+      md5: 9c428fb15fc554bb042015c4322f8fd8
+      size: 1067
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 924bb6a30a506979c3a5de82846ce82c
+      size: 152241
+    - path: data/processed/train.csv
+      hash: md5
+      md5: a77a90ff4f9c16761b71b41eee0f1cdd
+      size: 601421

@@ -17,7 +17,6 @@
     ],
     "train_rows": 13903,
     "test_rows": 3476,
-    "test_start_date": "2012-08-07",
     "mae": 45.1529,
     "rmse": 69.9113,
     "r2": 0.8995
