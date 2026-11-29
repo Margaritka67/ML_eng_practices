@@ -55,3 +55,20 @@ The preparation pipeline creates:
 - `data/processed/test.csv` — last 20% of observations
 
 The split preserves chronological order.
+
+
+## Dataset versions
+
+### data-v1
+- Original features from the UCI Bike Sharing dataset.
+- Chronological 80/20 train/test split.
+- 12 input features and target `cnt`.
+
+### data-v2
+- Includes all features from `data-v1`.
+- Adds four cyclical time features:
+  - `hr_sin` and `hr_cos` — cyclical encoding of the hour.
+  - `weekday_sin` and `weekday_cos` — cyclical encoding of the day of the week.
+- Uses the same chronological 80/20 train/test split.
+- Target: `cnt`.
+
