@@ -6,7 +6,6 @@ import pandas as pd
 
 RAW_PATH = Path("data/raw/hour.csv")
 PROCESSED_DIR = Path("data/processed")
-
 TARGET = "cnt"
 DROP_COLUMNS = ["instant", "dteday", "casual", "registered"]
 
@@ -18,8 +17,21 @@ def prepare_data() -> None:
 
     data = pd.read_csv(RAW_PATH)
     data = data.sort_values(["dteday", "hr"]).reset_index(drop=True)
-
     data = data.drop(columns=DROP_COLUMNS)
+
+    # Encode cyclical time features.
+    data["hr_sin"] = __import__("numpy").sin(
+        2 * __import__("numpy").pi * data["hr"] / 24
+    )
+    data["hr_cos"] = __import__("numpy").cos(
+        2 * __import__("numpy").pi * data["hr"] / 24
+    )
+    data["weekday_sin"] = __import__("numpy").sin(
+        2 * __import__("numpy").pi * data["weekday"] / 7
+    )
+    data["weekday_cos"] = __import__("numpy").cos(
+        2 * __import__("numpy").pi * data["weekday"] / 7
+    )
 
     split_index = int(len(data) * 0.8)
     train = data.iloc[:split_index]
