@@ -31,3 +31,6 @@ dvc_storage/
 
 # Track DVC metadata for raw data
 !data/raw/*.dvc
+
+# MLflow local tracking
+mlruns/
