@@ -17,7 +17,7 @@ TEST_PATH = Path("data/processed/test.csv")
 TARGET = "cnt"
 
 EXPERIMENT_NAME = "bike-sharing-experiments"
-TRACKING_URI = "file:./mlruns"
+TRACKING_URI = "sqlite:///mlflow.db"
 DATA_VERSION = "data-v2"
 
 
@@ -59,7 +59,14 @@ def run_experiment(name, model, X_train, y_train, X_test, y_test, git_commit):
         model, metrics = evaluate_model(model, X_train, y_train, X_test, y_test)
 
         mlflow.log_metrics(metrics)
-        mlflow.sklearn.log_model(model, artifact_path="model")
+        mlflow.sklearn.log_model(
+            model,
+            name="model",
+            skops_trusted_types=[
+                "sklearn.tree._tree.Tree",
+                "sklearn.ensemble._hist_gradient_boosting.predictor.TreePredictor",
+            ],
+        )
 
         print(f"\nExperiment: {name}")
         for metric, value in metrics.items():
