@@ -12,6 +12,7 @@ TRAIN_PATH = Path("data/processed/train.csv")
 TEST_PATH = Path("data/processed/test.csv")
 ARTIFACTS_DIR = Path("artifacts")
 TARGET = "cnt"
+DROP_COLUMNS = ["instant", "dteday", "casual", "registered"]
 
 
 def train() -> dict:

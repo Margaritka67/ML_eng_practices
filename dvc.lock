@@ -5,16 +5,16 @@ stages:
     deps:
     - path: pyproject.toml
       hash: md5
-      md5: ab49f1304b3c0c68d2dadcb5564107d6
-      size: 596
+      md5: 3e550c6c7c17cf16ea91f5406a4e4ce9
+      size: 618
     - path: src/bike_sharing_ml/get_data.py
       hash: md5
       md5: 3035964c8a9ea9f67c269a455840fa1b
       size: 1225
     - path: uv.lock
       hash: md5
-      md5: 87ad7af5fb4333eefd6f7779d83d4f7a
-      size: 650236
+      md5: 95b274296181d1118d7376dd639c9c04
+      size: 750705
     outs:
     - path: data/raw/hour.csv
       hash: md5
